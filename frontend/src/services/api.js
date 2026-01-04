@@ -1,18 +1,16 @@
 import axios from 'axios';
 
-// In production, if VITE_API_URL is not set, use relative path or current origin
-// This allows the frontend to work with the backend on the same domain
 const getApiBaseUrl = () => {
   if (import.meta.env.VITE_API_URL) {
     return import.meta.env.VITE_API_URL;
   }
   
-  // In production (when built and served), use relative path
+
   if (import.meta.env.PROD) {
-    return ''; // Empty string means same origin
+    return '';
   }
   
-  // In development, use localhost
+ 
   return 'http://localhost:3000';
 };
 
@@ -25,7 +23,7 @@ const api = axios.create({
   },
 });
 
-// Add token to requests if available
+
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -39,7 +37,7 @@ api.interceptors.request.use(
   }
 );
 
-// Handle response errors
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -52,19 +50,19 @@ api.interceptors.response.use(
   }
 );
 
-// Auth API
+
 export const authAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
 };
 
-// Products API
+
 export const productsAPI = {
   getAll: (params = {}) => api.get('/products', { params }),
   getById: (id) => api.get(`/products/${id}`),
 };
 
-// Orders API
+
 export const ordersAPI = {
   create: (data) => api.post('/orders', data),
   getAll: () => api.get('/orders'),
