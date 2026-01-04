@@ -39,7 +39,8 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(frontendBuildPath));
   
   // Handle React routing - catch-all for frontend routes (only non-API routes)
-  app.get('*', (req, res, next) => {
+  // Express 5 requires named wildcards - use /*splat instead of *
+  app.get('/*splat', (req, res, next) => {
     // Skip API routes - they should have been handled already
     if (req.path.startsWith('/auth') || req.path.startsWith('/products') || req.path.startsWith('/orders') || req.path.startsWith('/health')) {
       return next(); // Pass to 404 handler
